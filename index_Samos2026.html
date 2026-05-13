@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samos 2026 旅遊指南 / Travel Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#1a6b7c;--sea2:#e3f2f5;--sea3:#a8d4dc;
+  --oli:#3d6b35;--oli2:#eaf2e8;
+  --san:#f6edd8;
+  --cor:#c85432;--cor2:#faeae5;
+  --win:#8b2252;--win2:#f5e8ef;
+  --amb:#b8720e;--amb2:#fdf0d8;
+  --ink:#1a1a1a;--i2:#4a4a4a;--i3:#8a8a8a;
+  --bg:#f9f7f4;--wh:#fff;--bd:rgba(0,0,0,.08);
+  --r:12px;--rs:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:20.1px}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:1.18rem}
+
+/* ── BILINGUAL helpers ── */
+/* en = small grey English label inline after Chinese */
+.en{font-size:0.92em;color:rgba(255,255,255,.6);font-weight:400;margin-left:4px}
+.en-d{font-size:0.92em;color:var(--i3);font-weight:400;margin-left:4px} /* dark version */
+.bi{display:flex;flex-direction:column;gap:0}
+.bi-zh{font-weight:inherit}
+.bi-en{font-size:0.92em;color:var(--i3);font-weight:400;margin-top:1px}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#0d4a5a,#1a6b7c 55%,#2a8a9e);color:#fff;padding:26px 18px 22px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-50px;right:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hdr-flag{font-size:11.8px;letter-spacing:1.4px;text-transform:uppercase;opacity:.55;margin-bottom:5px}
+.hdr-title{font-family:'Playfair Display',serif;font-size:33px;line-height:1.15;margin-bottom:3px}
+.hdr-title em{font-style:italic;opacity:.85}
+.hdr-sub{font-size:14.2px;opacity:.65;margin-bottom:14px}
+.hdr-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:4px 13px;font-size:13px;font-weight:500;line-height:1.5}
+
+/* ── TABS ── */
+.tabs{display:flex;overflow-x:auto;background:var(--wh);border-bottom:1px solid var(--bd);padding:0 10px;position:sticky;top:0;z-index:200;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tb{padding:11px 11px;border:none;background:transparent;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--i3);cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:all .2s;text-align:center;line-height:1.3}
+.tb .tb-zh{display:block;font-size:14.2px}
+.tb .tb-en{display:block;font-size:11.2px;font-weight:400;opacity:.7;margin-top:1px}
+.tb.on{color:var(--sea);border-bottom-color:var(--sea)}
+.tb.on .tb-en{opacity:1}
+
+/* ── PANELS ── */
+.pnl{display:none;padding:16px 14px 50px}
+.pnl.on{display:block}
+
+/* ── SECTION LABEL ── */
+.sl{font-size:11.8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--i3);margin:18px 0 9px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.sl:first-child{margin-top:0}
+.sl .sl-en{font-size:10.6px;letter-spacing:.5px;font-weight:500;opacity:.75;text-transform:none}
+
+/* ── TIMELINE ── */
+.tsgrid{display:grid;grid-template-columns:repeat(14,1fr);gap:2px;margin-bottom:3px}
+.tsc{border-radius:5px;padding:6px 1px;text-align:center;font-size:9.4px;font-weight:700;line-height:1.4;cursor:pointer;transition:all .15s;border:2px solid transparent}
+.tsc:hover,.tsc.hi{transform:translateY(-2px);box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.tsc.hi{border-color:rgba(255,255,255,.9)!important}
+.car1{background:#b8dc8a;color:#2d5012}
+.car2{background:#70b8cc;color:#0a3040}
+.ebk{background:#c8b0f0;color:#3a1a7a}
+.xfr{background:#f5c070;color:#6a3808}
+.free{background:#9ecdd9;color:#0d4050}
+.ts-note{background:#ede9e2;border-radius:4px;font-size:10.6px;font-weight:600;padding:5px 9px;color:#666;margin-top:2px;line-height:1.5}
+.ts-leg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ts-li{display:flex;align-items:center;gap:5px;font-size:11.8px;color:var(--i2)}
+.ts-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ── PHASE BAR ── */
+.ph{display:flex;align-items:flex-start;gap:9px;padding:8px 13px;border-radius:var(--rs);margin:10px 0 5px}
+.ph-text{display:flex;flex-direction:column;gap:2px}
+.ph-zh{font-size:14.2px;font-weight:700}
+.ph-en{font-size:11.8px;font-weight:400;opacity:.75}
+
+/* ── DAY CARDS ── */
+.dc{border:1px solid var(--bd);border-radius:var(--rs);margin-bottom:4px;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.dc:hover{border-color:var(--sea3);box-shadow:0 2px 8px rgba(26,107,124,.1)}
+.dc.op{border-color:var(--sea)}
+.dc-h{display:flex;align-items:stretch}
+.dc-d{width:44px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:7px 3px;background:var(--san);border-right:1px solid var(--bd)}
+.dc-dn{font-size:17.7px;font-weight:700;line-height:1}
+.dc-dm{font-size:10px;color:var(--i3);margin-top:1px}
+.dc-dw{font-size:10px;color:var(--i3)}
+.dc-ic{width:26px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:15.3px;border-right:1px solid var(--bd)}
+.dc-b{flex:1;padding:7px 10px}
+.dc-t{font-size:14.2px;font-weight:600;color:var(--ink);margin-bottom:1px;line-height:1.4}
+.dc-te{font-size:12.4px;font-weight:400;color:var(--i3);margin-bottom:3px;line-height:1.3}
+.dc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.tag{font-size:11.8px;padding:2px 7px;border-radius:7px;font-weight:600}
+.t-car{background:#e8f8cc;color:#2d5012}
+.t-ebk{background:#ede8fc;color:#4a1aaa}
+.t-hi{background:var(--oli2);color:var(--oli)}
+.t-bch{background:var(--sea2);color:var(--sea)}
+.t-bt{background:#d8f0f6;color:#0d4050}
+.t-fd{background:var(--amb2);color:var(--amb)}
+.t-wi{background:var(--win2);color:var(--win)}
+.t-cu{background:#fdf0d8;color:#8a5010}
+.t-rx{background:var(--cor2);color:var(--cor)}
+.t-mv{background:#edebe8;color:#666}
+.t-sh{background:#faeae5;color:#9a3a1a}
+.dc-x{display:none;padding:10px 10px 11px;border-top:1px solid var(--bd);background:#fafaf8}
+.dc-x.on{display:block}
+.dc-xt{font-size:14.2px;color:var(--i2);line-height:1.65;margin-bottom:6px}
+.dc-xte{font-size:13px;color:var(--i3);line-height:1.55;margin-bottom:8px;border-left:2px solid var(--sea3);padding-left:8px;font-style:italic}
+
+/* ── RESTAURANT CARD ── */
+.rc{background:var(--wh);border:1px solid var(--bd);border-radius:7px;padding:10px 11px;margin-bottom:6px}
+.rc-n{font-size:14.8px;font-weight:700;color:var(--ink);margin-bottom:1px}
+.rc-ne{font-size:12.4px;font-weight:400;color:var(--i3);margin-bottom:4px}
+.rc-st{color:#f5a623;font-size:13px}
+.rc-q{font-size:13px;color:var(--i2);font-style:italic;border-left:2px solid var(--sea3);padding-left:7px;margin:4px 0;line-height:1.5}
+.rc-m{display:flex;gap:5px;flex-wrap:wrap;margin:5px 0}
+.rc-l{display:flex;gap:5px;flex-wrap:wrap}
+.ch{font-size:12.4px;font-weight:600;padding:3px 9px;border-radius:9px}
+.cs{background:var(--sea2);color:var(--sea)}
+.co{background:var(--oli2);color:var(--oli)}
+.cx{background:var(--san);color:#8a6020}
+.cw{background:var(--win2);color:var(--win)}
+.cc{background:var(--cor2);color:var(--cor)}
+.lk{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px;text-decoration:none;transition:opacity .15s;border:1px solid var(--bd)}
+.lk:hover{opacity:.75}
+.lw{color:var(--sea);background:var(--sea2)}
+.lm{color:var(--oli);background:var(--oli2)}
+.lt{color:var(--amb);background:var(--amb2)}
+.ln{color:var(--win);background:var(--win2)}
+.lb{color:var(--cor);background:var(--cor2)}
+
+/* ── VENDOR CARDS ── */
+.vc{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r);padding:13px 14px;margin-bottom:9px}
+.vc-h{display:flex;gap:12px}
+.vc-ic{width:38px;height:38px;border-radius:var(--rs);display:flex;align-items:center;justify-content:center;font-size:22.4px;flex-shrink:0}
+.vc-b{flex:1}
+.vc-n{font-size:15.3px;font-weight:700;color:var(--ink);margin-bottom:1px}
+.vc-ne{font-size:12.4px;font-weight:400;color:var(--i3);margin-bottom:4px}
+.vc-l{font-size:13px;color:var(--i3);margin-bottom:5px}
+.vc-d{font-size:14.2px;color:var(--i2);line-height:1.55;margin-bottom:4px}
+.vc-de{font-size:13px;color:var(--i3);line-height:1.5;margin-bottom:7px;font-style:italic}
+
+/* ── MAPS ── */
+.mframe{border-radius:var(--r);overflow:hidden;border:1px solid var(--bd);margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.mhdr{padding:9px 13px;font-size:14.2px;font-weight:700;display:flex;flex-direction:column;gap:2px;color:#fff}
+.mhdr-zh{font-size:14.2px;font-weight:700}
+.mhdr-en{font-size:11.8px;font-weight:400;opacity:.75}
+.mframe iframe{width:100%;border:none;display:block}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.loc-card{text-decoration:none;display:block;border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;transition:box-shadow .2s,transform .15s}
+.loc-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.14);transform:translateY(-2px)}
+.loc-img{height:88px;overflow:hidden;position:relative;background:var(--sea3)}
+.loc-img img{width:100%;height:100%;object-fit:cover}
+.loc-badge{position:absolute;top:5px;left:5px;background:rgba(0,0,0,.55);color:#fff;font-size:10.6px;font-weight:700;padding:2px 7px;border-radius:6px}
+.loc-info{padding:7px 9px;background:var(--wh)}
+.loc-name{font-size:14.2px;font-weight:700;color:var(--ink)}
+.loc-sub{font-size:11.2px;color:var(--i3);margin-top:1px;line-height:1.4}
+
+/* ── BUDGET ── */
+.bgtr{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:14.8px}
+.bgtr:last-child{border-bottom:none}
+.bgtic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15.3px;flex-shrink:0;margin-top:1px}
+.bgtl{flex:1;color:var(--i2)}
+.bgtl small{font-size:13px;color:var(--i3);display:block;margin-top:1px}
+.bgtv{font-weight:700;color:var(--ink);min-width:72px;text-align:right}
+.bgttot{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:var(--rs);background:var(--sea);color:#fff;margin-top:10px}
+
+/* ── ALERTS ── */
+.al{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--rs);margin-bottom:8px;font-size:14.2px;line-height:1.6}
+.al-ok{background:var(--oli2);color:#2a4a28}
+.al-wa{background:var(--amb2);color:#6a3808}
+.al-in{background:var(--sea2);color:#0d3a4a}
+.al-wi{background:var(--win2);color:#5a1030}
+
+.card{background:var(--wh);border:1px solid var(--bd);border-radius:var(--r);padding:14px 15px;margin-bottom:10px}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.mt{background:var(--san);border-radius:var(--rs);padding:11px 13px}
+.mt-l{font-size:11.8px;color:var(--i3);margin-bottom:3px;line-height:1.4}
+.mt-v{font-size:22.4px;font-weight:700;color:var(--ink)}
+.mt-s{font-size:11.8px;color:var(--i3);margin-top:2px}
+.div{height:1px;background:var(--bd);margin:11px 0}
+.note{font-size:13px;color:var(--i3);text-align:center;padding:18px 14px;line-height:1.7}
+.bsec{font-size:15.3px;font-weight:700;margin-bottom:11px;display:flex;flex-direction:column;gap:1px}
+.bsec-en{font-size:12.4px;font-weight:400;color:var(--i3)}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="hdr">
+  <p class="hdr-flag">薩摩斯旅遊規劃指南 · Samos Travel Guide 2026</p>
+  <h1 class="hdr-title">Samos, Greece<br><em>8/22 — 9/5, 2026</em></h1>
+  <p class="hdr-sub">Peggy &amp; Brian · DUS ⇄ SMI 直飛 · Direct Flight</p>
+  <div class="hdr-pills">
+    <span class="pill">✈ 8/22 抵達 · Arrive</span>
+    <span class="pill">🏠 Kerveli 7晚 · 7 nights</span>
+    <span class="pill">🏠 Koumekia 7晚 · 7 nights</span>
+    <span class="pill">🚗 租車3+4天 · Car 3+4 days</span>
+    <span class="pill">✈ 9/5 離島 · Depart</span>
+  </div>
+</div>
+
+<!-- ══ TABS ══ -->
+<nav class="tabs">
+  <button class="tb on"  id="tb-it" onclick="sw('it')"><span class="tb-zh">📅 行程</span><span class="tb-en">Itinerary</span></button>
+  <button class="tb"     id="tb-mp" onclick="sw('mp')"><span class="tb-zh">🗺 地圖</span><span class="tb-en">Map</span></button>
+  <button class="tb"     id="tb-cr" onclick="sw('cr')"><span class="tb-zh">🚗 租車</span><span class="tb-en">Car Rental</span></button>
+  <button class="tb"     id="tb-bk" onclick="sw('bk')"><span class="tb-zh">🚲 腳踏車</span><span class="tb-en">E-Bike</span></button>
+  <button class="tb"     id="tb-bo" onclick="sw('bo')"><span class="tb-zh">⛵ 船隻</span><span class="tb-en">Boats</span></button>
+  <button class="tb"     id="tb-wi" onclick="sw('wi')"><span class="tb-zh">🍷 酒莊</span><span class="tb-en">Wineries</span></button>
+  <button class="tb"     id="tb-fd" onclick="sw('fd')"><span class="tb-zh">🍽 餐廳</span><span class="tb-en">Restaurants</span></button>
+  <button class="tb"     id="tb-bu" onclick="sw('bu')"><span class="tb-zh">💶 預算</span><span class="tb-en">Budget</span></button>
+</nav>
+
+<!-- ═══════════════ PANEL: 行程 Itinerary ═══════════════ -->
+<div id="pnl-it" class="pnl on">
+
+  <div class="sl">⏱ 行程時間軸 <span class="sl-en">· 14 Nights · Tap any day for details</span></div>
+
+  <div class="tsgrid">
+    <div class="tsc car1" onclick="gd('d22',this)">22/8<br>六<br>🛬🚗</div>
+    <div class="tsc car1" onclick="gd('d23',this)">23/8<br>日<br>🚗</div>
+    <div class="tsc car1" onclick="gd('d24',this)">24/8<br>一<br>🚗</div>
+    <div class="tsc ebk"  onclick="gd('d25',this)">25/8<br>二<br>🚲</div>
+    <div class="tsc ebk"  onclick="gd('d26',this)">26/8<br>三<br>🚲</div>
+    <div class="tsc free" onclick="gd('d27',this)">27/8<br>四<br>⛵</div>
+    <div class="tsc free" onclick="gd('d28',this)">28/8<br>五<br>🏖</div>
+    <div class="tsc xfr"  onclick="gd('d29',this)">29/8<br>六<br>🚗↔</div>
+    <div class="tsc car2" onclick="gd('d30',this)">30/8<br>日<br>🚗</div>
+    <div class="tsc car2" onclick="gd('d31',this)">31/8<br>一<br>🚗</div>
+    <div class="tsc car2" onclick="gd('d91',this)">1/9<br>二<br>🚗</div>
+    <div class="tsc free" onclick="gd('d92',this)">2/9<br>三<br>⛵</div>
+    <div class="tsc free" onclick="gd('d93',this)">3/9<br>四<br>🚲</div>
+    <div class="tsc free" onclick="gd('d94',this)">4/9<br>五<br>🏖</div>
+  </div>
+  <div class="ts-note">9/5（六）計程車 Koumekia → 機場 ≈ €50 → DUS 直飛 · Taxi → Airport → DUS direct</div>
+  <div class="ts-leg">
+    <div class="ts-li"><div class="ts-dot" style="background:#b8dc8a"></div>租車日 Car days</div>
+    <div class="ts-li"><div class="ts-dot" style="background:#c8b0f0"></div>電動腳踏車 E-bike days</div>
+    <div class="ts-li"><div class="ts-dot" style="background:#9ecdd9"></div>無車 No car</div>
+    <div class="ts-li"><div class="ts-dot" style="background:#f5c070"></div>換區自駕 Drive &amp; switch base</div>
+  </div>
+
+  <!-- ── Week 1 Phase Header ── -->
+  <div class="ph" style="background:#e8f8cc;color:#2d5012;margin-top:14px;">
+    🏛
+    <div class="ph-text">
+      <span class="ph-zh">Week 1 · Kerveli 東岸 · 8/22–8/28</span>
+      <span class="ph-en">East Coast base · Car 3 days (8/22–8/24) → E-bike 2 days (8/25–8/26) → Water activities</span>
+    </div>
+  </div>
+
+  <!-- 8/22 -->
+  <div class="dc" id="d22" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">22</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">六 Sat</div></div>
+      <div class="dc-ic">🛬</div>
+      <div class="dc-b">
+        <div class="dc-t">DUS→SMI 抵達 · 機場取車 · LIDL採購 · Kerveli入住</div>
+        <div class="dc-te">Arrive · Airport car pickup · LIDL grocery · Check in Kerveli</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 取車 Pick up</span><span class="tag t-sh">🛒 LIDL</span><span class="tag t-bch">Kerveli 游泳 Swim</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">11:45 抵達薩摩斯 SMI。機場向 Hermes Rentals 取車（提前確認）。開車8分至 <strong>LIDL Samos</strong>（Pythagorio 附近），採購食材、飲水、零食。再20分至 Kerveli，Check-in 14:30。傍晚步行至 Kerveli 灣游泳，晚上 Haravgi Taverna 到著第一餐。</div>
+      <div class="dc-xte">Arrive SMI 11:45. Pick up car from Hermes at airport. Drive 8min to LIDL Samos (near Pythagorio) for groceries &amp; water. Then 20min to Kerveli, check-in 14:30. Evening swim at Kerveli Bay. First dinner at Haravgi Taverna.</div>
+      <div class="rc">
+        <div class="rc-n">🛒 LIDL Samos · Pythagorio 附近</div>
+        <div class="rc-ne">Near Pythagorio · 8 min from airport 機場8分鐘</div>
+        <div class="rc-m"><span class="ch cs">機場8分 8min from airport</span><span class="ch cx">食材採購 Groceries</span></div>
+        <div class="rc-l">
+          <a href="https://maps.google.com/?q=LIDL+Samos+Pythagoreio+Greece" target="_blank" class="lk lm">📍 Google Maps 地圖</a>
+        </div>
+      </div>
+      <div class="rc">
+        <div class="rc-n">🌊 Taverna Haravgi · Kerveli <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 到著晚餐 Arrival dinner</span></div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Family run taverna right on the water's edge, stunning views over Kerveli Bay" — TripAdvisor</div>
+        <div class="rc-m"><span class="ch cs">🌊 海灣景 Sea view</span><span class="ch co">步行即達 Walk</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g1192015-d4474365-Reviews-Taverna_Haravgi-Kerveli_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=Taverna+Haravgi+Kerveli+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph" style="background:#e8f8cc;color:#2d5012;margin-top:4px;">
+    🚗
+    <div class="ph-text">
+      <span class="ph-zh">租車第一段 · 8/22–8/24（3天 €231 含全險）</span>
+      <span class="ph-en">Car Segment 1 · 3 days €231 incl. full insurance · concentrate sights needing a car</span>
+    </div>
+  </div>
+
+  <!-- 8/23 -->
+  <div class="dc" id="d23" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">23</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">日 Sun</div></div>
+      <div class="dc-ic">🚗</div>
+      <div class="dc-b">
+        <div class="dc-t">北岸全日遊 · Kokkari → Manolates → Vourliotes → Karlovasi</div>
+        <div class="dc-te">Full Day North Coast · villages, hike, harbour</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 有車 Car</span><span class="tag t-hi">路線21 Route 21</span><span class="tag t-cu">山村 Villages</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">最遠目的地優先！Kerveli→Kokkari 約1小時。Kokkari 村咖啡、路線21短段健行（海崖步道）。Manolates 夜鶯谷午餐。Vourliotes 山村甜點。Karlovasi 老鎮港口。傍晚返回，在 Agios Konstantinos 晚餐。</div>
+      <div class="dc-xte">Furthest first! Kerveli→Kokkari ≈1hr. Village coffee in Kokkari, short Route 21 cliff-path hike. Lunch in Manolates Nightingale Valley. Sweets in Vourliotes. Karlovasi old port. Dinner at Agios Konstantinos on return.</div>
+      <div class="rc">
+        <div class="rc-n">☕ Despina Café · Manolates 山村 <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 午餐 Lunch</span></div>
+        <div class="rc-ne">Manolates Mountain Village · valley view 山谷景觀</div>
+        <div class="rc-st">★★★★★</div>
+        <div class="rc-q">"The village of Manolates with its cafés overlooking the valley is one of the most magical spots on Samos" — Abares Abroad 2025</div>
+        <div class="rc-m"><span class="ch co">山谷景 Valley view</span><span class="ch cx">€5–10/人</span></div>
+        <div class="rc-l"><a href="https://maps.google.com/?q=Manolates+village+Samos+Greece" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+      <div class="rc">
+        <div class="rc-n">🌊 Aiolos (Αίολος) · Agios Konstantinos <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 晚餐 Dinner</span></div>
+        <div class="rc-ne">North Coast beachfront · seafront dining 海景海鮮</div>
+        <div class="rc-st">★★★★★</div>
+        <div class="rc-q">"Stunning seafront views — perfect setting for romantic dinner overlooking the Aegean." — Wanderlog 2025</div>
+        <div class="rc-m"><span class="ch cs">🌊 海景 Sea view</span><span class="ch cx">€20–30/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g6617914-d8006989-Reviews-Aeolus-Agios_Konstantinos_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://www.facebook.com/AeolosSamos/" target="_blank" class="lk lw">📘 FB</a>
+          <a href="https://maps.google.com/?q=Aiolos+Restaurant+Agios+Konstantinos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8/24 -->
+  <div class="dc" id="d24" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">24</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">一 Mon</div></div>
+      <div class="dc-ic">🚗</div>
+      <div class="dc-b">
+        <div class="dc-t">東南古蹟 · Pythagorio → Eupalinos → Heraion → Ireon游泳 → Vakakis酒莊 → 還車</div>
+        <div class="dc-te">Ancient Ruins · Tunnels · Temple · Beach swim · Winery · Return car</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 有車 Car</span><span class="tag t-cu">UNESCO</span><span class="tag t-wi">🍷 Vakakis</span><span class="tag t-bch">游泳 Swim</span><span class="tag t-mv">還車 Return car</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">Kerveli→Pythagorio 僅10分。古城牆、Eupalinos 水道（€4/人）。午後 Heraion 神殿（€4/人）。Ireon 沙灘游泳。下午 Vakakis 酒莊品酒（提前預約，約45分）。傍晚 Kerveli 附近還車，準備明天騎電動腳踏車。</div>
+      <div class="dc-xte">Only 10min Kerveli→Pythagorio. Eupalinos Tunnel (€4pp). Heraion Temple (€4pp, UNESCO). Ireon beach swimming. Vakakis Winery tasting (book ahead, ≈45min). Evening: return car near Kerveli, ready for e-bikes tomorrow.</div>
+      <div class="rc">
+        <div class="rc-n">🌿 Aphrodite's Garden · Pythagorio <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 午餐 Lunch</span></div>
+        <div class="rc-ne">Garden restaurant est. 1992 · orange trees &amp; bougainvilleas 橙樹庭院</div>
+        <div class="rc-st">★★★★★</div>
+        <div class="rc-q">"The perfect Greek experience — best we had on Samos. Beautiful garden of orange trees." — TripAdvisor 2025</div>
+        <div class="rc-m"><span class="ch co">庭院景 Garden</span><span class="ch cx">€20–35/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurants-g644219-c23-Pythagorion_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=Aphrodite+Garden+Pythagorio+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+      <div class="rc">
+        <div class="rc-n">🍷 Vakakis Winery · Neo Karlovasi <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 下午品酒 Afternoon tasting</span></div>
+        <div class="rc-ne">Family organic winery · olive grove views 有機葡萄園·橄欖林景觀</div>
+        <div class="rc-st">★★★★★</div>
+        <div class="rc-q">"Wine tasting a joy — 4 dry, 2 semi-sweet, 1 sweet, all delicious. Highly recommended!" — TripAdvisor</div>
+        <div class="rc-m"><span class="ch cw">4–7種品酒 wines</span><span class="ch co">橄欖林景 Olive grove</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Attraction_Review-g674226-d12453041-Reviews-Vakakis_Winery-Karlovasi_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://gastronomytours.com/tours/vakakis-winery/" target="_blank" class="lk lw">🌐 資訊 Info</a>
+          <a href="https://maps.google.com/?q=Vakakis+Winery+Neo+Karlovasi+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+      <div class="rc">
+        <div class="rc-n">🏔 Orizontas · Platanos <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 酒莊後晚餐 Post-winery dinner · 全島最佳山景 Best mountain view</span></div>
+        <div class="rc-ne">Mountain-top restaurant · 200–220° panoramic Aegean view 全景愛琴海</div>
+        <div class="rc-st">★★★★★ <span style="font-size:10px;color:var(--i3)">590評 reviews · 2025 Traveller's Choice</span></div>
+        <div class="rc-q">"Best restaurant on Samos. Homegrown ingredients, magical sunsets, both coasts visible." — TripAdvisor 2025</div>
+        <div class="rc-m"><span class="ch co">🏔 山頂全景 Panorama</span><span class="ch cw">薩摩斯葡萄酒</span><span class="ch cx">€25–40/人</span><span class="ch cc">建議預約 Reserve</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g12521451-d6819221-Reviews-Orizontas_Restaurant-Platanos_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ 4.9★</a>
+          <a href="https://in-samos.com/food-restaurants/orizontas-restaurant/" target="_blank" class="lk lw">🌐 官網 Website</a>
+          <a href="tel:+302273039457" class="lk lb">📞 預約 Reserve</a>
+          <a href="https://maps.google.com/?q=Orizontas+Restaurant+Platanos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph" style="background:#ede8fc;color:#4a1aaa;margin-top:4px;">
+    🚲
+    <div class="ph-text">
+      <span class="ph-zh">電動腳踏車 · 8/25–8/26（2天）</span>
+      <span class="ph-en">E-bike days 8/25–8/26 · Coastal rides &amp; hiking trails · No car needed</span>
+    </div>
+  </div>
+
+  <!-- 8/25 -->
+  <div class="dc" id="d25" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">25</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">二 Tue</div></div>
+      <div class="dc-ic">🚲</div>
+      <div class="dc-b">
+        <div class="dc-t">電動腳踏車 · 路線30 東南海岸騎行 + Psili Ammos 游泳</div>
+        <div class="dc-te">E-Bike · Route 30 SE Coastal Ride + Psili Ammos swimming</div>
+        <div class="dc-tags"><span class="tag t-ebk">🚲 E-Bike</span><span class="tag t-hi">Route 30</span><span class="tag t-bch">Psili Ammos 游泳 Swim</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">計程車€10至 Pythagorio 租電動腳踏車（GreenBikeMe 或 e-thagorio）。沿路線30東南沿岸騎行，隨停小海灣游泳。終點 Psili Ammos 沙灘游泳。悠閒半日。下午返 Kerveli。</div>
+      <div class="dc-xte">Taxi €10 to Pythagorio, rent e-bike (GreenBikeMe or e-thagorio). Cycle Route 30 SE coast, stop at coves for swimming. End at Psili Ammos beach. Leisurely half-day. Return to Kerveli afternoon.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Taverna Haravgi · Kerveli <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 晚餐 Dinner</span></div>
+        <div class="rc-ne">Kerveli beachfront · walkable from accommodation 步行即達</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Open from morning coffee to full evening meals. Sole beachfront taverna." — TripAdvisor</div>
+        <div class="rc-m"><span class="ch cs">步行即達 Walk</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g1192015-d4474365-Reviews-Taverna_Haravgi-Kerveli_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=Taverna+Haravgi+Kerveli+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8/26 -->
+  <div class="dc" id="d26" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">26</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">三 Wed</div></div>
+      <div class="dc-ic">🚲</div>
+      <div class="dc-b">
+        <div class="dc-t">電動腳踏車 · 路線28/29/30 Kerveli 串聯健行</div>
+        <div class="dc-te">E-Bike · Routes 28/29/30 linked coastal hike from Kerveli</div>
+        <div class="dc-tags"><span class="tag t-ebk">🚲 E-Bike</span><span class="tag t-hi">路線28/29/30</span><span class="tag t-bch">海灣游泳 Bay swim</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">電動腳踏車騎至路線28/29/30起點，串聯健行沿海路線，終點附近海灣游泳。全程不需汽車，電動腳踏車輕鬆應對山路。傍晚 Kerveli 灣游泳。</div>
+      <div class="dc-xte">Ride e-bikes to the start of Routes 28/29/30, hike the linked coastal trail, swim at the end. No car needed — e-bikes handle hilly roads easily. Evening swim at Kerveli Bay.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Taverna Haravgi · Kerveli <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 晚餐 Dinner</span></div>
+        <div class="rc-ne">步行即達 Walkable · 海灣景 Bay view</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Samos Ouzo as aperitif, cold Mythos, fresh fish with stunning views. Highly recommended." — TripAdvisor</div>
+        <div class="rc-m"><span class="ch cs">步行即達 Walk</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g1192015-d4474365-Reviews-Taverna_Haravgi-Kerveli_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=Taverna+Haravgi+Kerveli+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph" style="background:var(--sea2);color:#0d3a4a;margin-top:4px;">
+    🌊
+    <div class="ph-text">
+      <span class="ph-zh">無車日 · 8/27–8/28</span>
+      <span class="ph-en">No-car days · Sea kayak + beach relax · Water activities with shuttle service</span>
+    </div>
+  </div>
+
+  <!-- 8/27 -->
+  <div class="dc" id="d27" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">27</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">四 Thu</div></div>
+      <div class="dc-ic">⛵</div>
+      <div class="dc-b">
+        <div class="dc-t">Sea Kayak Samos · 全日皮划艇（業者含接送）</div>
+        <div class="dc-te">Full Day Sea Kayak · shuttle included · sea caves &amp; hidden beaches</div>
+        <div class="dc-tags"><span class="tag t-bt">🛶 皮划艇 Kayak</span><span class="tag t-bch">海蝕洞 Sea caves</span><span class="tag t-fd">含午餐 Lunch</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">業者 Joan &amp; Eleni 含接送，無需用車。沿東岸探索海蝕洞、隱密沙灘，含在地午餐，約5–6小時。全島評價最高的皮划艇體驗。提前2–3週預約。</div>
+      <div class="dc-xte">Joan &amp; Eleni provide shuttles — no car needed. Sea caves, hidden beaches, local Greek lunch included. 5–6hrs. Highest-rated on Samos. Book 2–3 weeks ahead.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Taverna Haravgi · Kerveli <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 晚餐 Dinner</span></div>
+        <div class="rc-ne">步行即達 Walkable from accommodation</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Fresh fish, salads, good value. Lovely views and friendly staff." — TripAdvisor</div>
+        <div class="rc-m"><span class="ch cs">步行即達 Walk</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g1192015-d4474365-Reviews-Taverna_Haravgi-Kerveli_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=Taverna+Haravgi+Kerveli+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8/28 -->
+  <div class="dc" id="d28" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">28</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">五 Fri</div></div>
+      <div class="dc-ic">🏖</div>
+      <div class="dc-b">
+        <div class="dc-t">Kerveli 灣悠閒日 · 游泳 · 整理行李</div>
+        <div class="dc-te">Kerveli Bay relax day · Swimming · Pack bags for tomorrow's move</div>
+        <div class="dc-tags"><span class="tag t-rx">🏖 發呆 Relax</span><span class="tag t-bch">游泳 Swim</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">明天換區，今天完全放空。早晨慢咖啡、Kerveli 灣游泳、自煮午餐。傍晚整理行李，確認 Hermes 明天取車安排。晚上在 Haravgi 告別 Kerveli 晚餐。</div>
+      <div class="dc-xte">Move day tomorrow — full relax today. Morning coffee, Kerveli Bay swimming, self-cook lunch. Evening: pack bags, confirm Hermes pickup for tomorrow. Farewell dinner at Haravgi Taverna.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Taverna Haravgi · Kerveli <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 告別晚餐 Farewell dinner</span></div>
+        <div class="rc-ne">步行即達 Walkable</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"One of those places you return to time and time again. Perfect setting." — TripAdvisor</div>
+        <div class="rc-m"><span class="ch cs">步行即達 Walk</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g1192015-d4474365-Reviews-Taverna_Haravgi-Kerveli_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=Taverna+Haravgi+Kerveli+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Week 2 Phase Header ── -->
+  <div class="ph" style="background:#e8f8cc;color:#2d5012;margin-top:12px;">
+    🚗
+    <div class="ph-text">
+      <span class="ph-zh">換區 + 租車第二段 · 8/29–9/1（4天 ≈€308）Kerveli取 → Kampos還</span>
+      <span class="ph-en">Transfer + Car Segment 2 · 4 days ≈€308 · Kerveli pickup → Kampos return</span>
+    </div>
+  </div>
+
+  <!-- 8/29 -->
+  <div class="dc" id="d29" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">29</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">六 Sat</div></div>
+      <div class="dc-ic">🚗</div>
+      <div class="dc-b">
+        <div class="dc-t">退房11:30取車 · 自駕換區 · Koumekia入住</div>
+        <div class="dc-te">Check out 11:30, pick up car · Drive west to Koumekia · Check in</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 取車 Pick up</span><span class="tag t-mv">換區 Switch base</span><span class="tag t-cu">化石博物館 Fossil museum</span><span class="tag t-bch">Balos 游泳 Swim</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">退房後取車，自駕往西（75分）。沿途自由停：Mytilinoi 化石博物館（免費）、Marathokampos 老鎮午餐。傍晚抵 Koumekia，步行至 Balos 灣游泳看夕陽。</div>
+      <div class="dc-xte">Pick up car after checkout, drive west (75min). Stop freely: Mytilinoi Fossil Museum (free), lunch in Marathokampos old town. Arrive Koumekia at sunset, walk to Balos Bay for a swim.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Gialos Restaurant · Ormos Marathokampos <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 換區晚餐 Transfer dinner</span></div>
+        <div class="rc-ne">Harbour quayside · fresh seafood 港口海鮮</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Traditional family restaurant on the quayside. Fresh seafood, great house wine." — Greeka</div>
+        <div class="rc-m"><span class="ch cs">🌊 港口景 Harbour view</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.greeka.com/eastern-aegean/samos/eat-drink/restaurants/" target="_blank" class="lk lw">🌐 Greeka</a>
+          <a href="https://maps.google.com/?q=Gialos+Restaurant+Ormos+Marathokampos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8/30 -->
+  <div class="dc" id="d30" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">30</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">日 Sun</div></div>
+      <div class="dc-ic">🚗</div>
+      <div class="dc-b">
+        <div class="dc-t">Potami → Megalo Seitani 秘境健行 · 全島最值得！</div>
+        <div class="dc-te">Potami → Megalo Seitani Secret Beach Hike · Best on Samos!</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 有車 Car</span><span class="tag t-hi">Megalo Seitani</span><span class="tag t-bch">原始沙灘游泳 Pristine beach swim</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">開車20分至 Potami，步行2–3小時到只能徒步的原始沙灘 Megalo Seitani。游泳後原路返。晚上 Marathokampos 老街 taverna。帶足夠飲水，穿健行鞋。</div>
+      <div class="dc-xte">Drive 20min to Potami, hike 2–3hrs to pristine Megalo Seitani beach (on foot only). Swim, then hike back. Evening dinner on Marathokampos old street. Bring water, wear hiking shoes.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Lekatis Restaurant · Marathokampos 灣 <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 健行後晚餐 Post-hike dinner</span></div>
+        <div class="rc-ne">Marathokampos Bay seafront · relaxed seaside dining 灣景海鮮</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"By the sea at Marathokampos Bay. Relax in front of the waves tasting unique local delicacies." — Greeka</div>
+        <div class="rc-m"><span class="ch cs">🌊 灣景 Bay view</span><span class="ch cx">€18–28/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.greeka.com/eastern-aegean/samos/eat-drink/restaurants/" target="_blank" class="lk lw">🌐 Greeka</a>
+          <a href="https://maps.google.com/?q=Lekatis+Restaurant+Marathokampos+Bay+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8/31 -->
+  <div class="dc" id="d31" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">31</div><div class="dc-dm">8月 Aug</div><div class="dc-dw">一 Mon</div></div>
+      <div class="dc-ic">🚗</div>
+      <div class="dc-b">
+        <div class="dc-t">路線13 Limnionas 健行 + EOS 薩摩斯酒莊博物館 · Vathy</div>
+        <div class="dc-te">Route 13 Limnionas Coastal Hike + EOS Samos Wine Museum · Vathy</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 有車 Car</span><span class="tag t-hi">路線13 Route 13</span><span class="tag t-bch">Limnionas 游泳 Swim</span><span class="tag t-wi">🍷 EOS 酒莊</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">早上路線13 Limnionas—Paleochori—Aghia Kyriaki 環形健行，最美西南岸海岸，終點游泳。下午驅車至 Vathy，參觀 EOS 薩摩斯酒莊博物館（€5/人，含4種品酒，英文導覽週二四12:00）。</div>
+      <div class="dc-xte">Morning: Route 13 Limnionas—Paleochori—Aghia Kyriaki coastal loop — most beautiful SW trail — swim at end. Afternoon: drive to Vathy, EOS Samos Wine Museum (€5pp, 4-wine tasting, English tours Tue/Thu 12:00).</div>
+      <div class="rc">
+        <div class="rc-n">🌿 AAA Restaurant · Agios Konstantinos <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 返程晚餐 Return dinner</span></div>
+        <div class="rc-ne">Organic ingredients · homemade wine 有機食材·自釀葡萄酒</div>
+        <div class="rc-st">★★★★★</div>
+        <div class="rc-q">"A must-go. Homemade organic wine, zucchini &amp; chickpea balls are outstanding." — TripAdvisor 2025</div>
+        <div class="rc-m"><span class="ch co">有機食材 Organic</span><span class="ch cx">€18–28/人</span></div>
+        <div class="rc-l">
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g6617914-d13313777-Reviews-AAA-Agios_Konstantinos_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://maps.google.com/?q=AAA+Restaurant+Agios+Konstantinos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9/1 -->
+  <div class="dc" id="d91" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">1</div><div class="dc-dm">9月 Sep</div><div class="dc-dw">二 Tue</div></div>
+      <div class="dc-ic">🚗</div>
+      <div class="dc-b">
+        <div class="dc-t">島嶼深度探索 · Drakei 偏遠山村 → Pyrgos → Pagondas → Kampos 還車</div>
+        <div class="dc-te">Island Deep Dive · Remote Drakei village → Pyrgos → Pagondas → Kampos return car</div>
+        <div class="dc-tags"><span class="tag t-car">🚗 有車 Car</span><span class="tag t-cu">Drakei 偏遠村 Remote</span><span class="tag t-mv">Kampos 還車 Return car</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">內陸傳統村落漫遊，感受真實在地島嶼生活節奏。Drakei 是全島最偏遠村落，幾乎無觀光客，山路景色壯麗。傍晚至 Kampos（Hermes 本部），還車後計程車≈€8返 Koumekia。</div>
+      <div class="dc-xte">Inland traditional villages — real island life rhythm. Drakei is the most remote village on Samos, almost no tourists, dramatic mountain scenery. Evening: drive to Kampos (Hermes HQ), return car, taxi ≈€8 back to Koumekia.</div>
+      <div class="rc">
+        <div class="rc-n">🏖 Balos Bay Tavern · Koumekia <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 步行晚餐 Walk-to dinner</span></div>
+        <div class="rc-ne">Balos Bay doorstep · walkable from accommodation 步行即達</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Hidden in the corner of the beautiful bay of Balos. A true gem." — TripAdvisor 2025</div>
+        <div class="rc-m"><span class="ch cs">Balos 灣景 Bay view</span><span class="ch co">步行即達 Walk</span><span class="ch cx">€12–20/人</span></div>
+        <div class="rc-l"><a href="https://maps.google.com/?q=Balos+Beach+Koumekia+Samos+Greece" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ph" style="background:var(--sea2);color:#0d3a4a;margin-top:4px;">
+    🌊
+    <div class="ph-text">
+      <span class="ph-zh">無車收尾 · 9/2–9/4</span>
+      <span class="ph-en">No-car finale · Yacht + bike + beach relax · Balos Bay at your doorstep</span>
+    </div>
+  </div>
+
+  <!-- 9/2 -->
+  <div class="dc" id="d92" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">2</div><div class="dc-dm">9月 Sep</div><div class="dc-dw">三 Wed</div></div>
+      <div class="dc-ic">⛵</div>
+      <div class="dc-b">
+        <div class="dc-t">Cleopatra Yachts · Votsalakia · Samiopoula 無人島帆船</div>
+        <div class="dc-te">Cleopatra Yachts · Samiopoula Uninhabited Island · walkable to harbour</div>
+        <div class="dc-tags"><span class="tag t-bt">⛵ 帆船 Yacht</span><span class="tag t-bch">游泳 Swimming</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">步行15分或計程車€8至 Votsalakia 碼頭，搭 Cleopatra Yachts（samosboat.gr）帆船。探索 Samiopoula 無人島、游泳。不需用車。</div>
+      <div class="dc-xte">Walk 15min or taxi €8 to Votsalakia harbour. Board Cleopatra Yachts (samosboat.gr). Explore Samiopoula uninhabited island, swimming. No car needed.</div>
+      <div class="rc">
+        <div class="rc-n">🌊 Gialos Restaurant · Ormos <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 晚餐 Dinner</span></div>
+        <div class="rc-ne">Port harbour · 15min walk 港口步行15分</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"Fresh fish and seafood, great house wine, relaxed harbour atmosphere." — Greeka</div>
+        <div class="rc-m"><span class="ch cs">港口景 Harbour</span><span class="ch cx">步行15分 15min walk</span><span class="ch cx">€15–25/人</span></div>
+        <div class="rc-l"><a href="https://maps.google.com/?q=Gialos+Restaurant+Ormos+Marathokampos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9/3 -->
+  <div class="dc" id="d93" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">3</div><div class="dc-dm">9月 Sep</div><div class="dc-dw">四 Thu</div></div>
+      <div class="dc-ic">🚲</div>
+      <div class="dc-b">
+        <div class="dc-t">腳踏車 · Marathokampos 灣沿岸騎行 + 游泳</div>
+        <div class="dc-te">Bike · Marathokampos Bay Coastal Ride + Swimming</div>
+        <div class="dc-tags"><span class="tag t-ebk">🚲 腳踏車 Bike</span><span class="tag t-bch">游泳 Swim</span><span class="tag t-rx">發呆 Relax</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">Votsalakia / Ormos 一帶海岸平坦，Mirto Rentals（Marathokampos）租腳踏車。沿海岸隨停游泳，悠閒半日。下午 Balos 灣游泳發呆。</div>
+      <div class="dc-xte">Flat coastal road at Votsalakia / Ormos. Rent bikes from Mirto Rentals (Marathokampos). Stop and swim at will, leisurely half-day. Afternoon: swim and relax at Balos Bay.</div>
+      <div class="rc">
+        <div class="rc-n">🏖 Balos Bay Tavern · Koumekia <span style="font-size:10.5px;font-weight:400;color:var(--i3)">— 晚餐 Dinner</span></div>
+        <div class="rc-ne">Balos Bay doorstep 步行即達</div>
+        <div class="rc-st">★★★★☆</div>
+        <div class="rc-q">"A true gem — fresh and nicely cooked, friendly staff." — TripAdvisor 2025</div>
+        <div class="rc-m"><span class="ch cs">Balos 灣景 Bay view</span><span class="ch cx">€12–20/人</span></div>
+        <div class="rc-l"><a href="https://maps.google.com/?q=Balos+Beach+Koumekia+Samos+Greece" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9/4 -->
+  <div class="dc" id="d94" onclick="td(this)">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">4</div><div class="dc-dm">9月 Sep</div><div class="dc-dw">五 Fri</div></div>
+      <div class="dc-ic">🏖</div>
+      <div class="dc-b">
+        <div class="dc-t">Balos 灣最後一天 · 游泳 · 採購伴手禮</div>
+        <div class="dc-te">Last day at Balos Bay · Swimming · Buy souvenirs · Pack bags</div>
+        <div class="dc-tags"><span class="tag t-rx">🏖 發呆 Relax</span><span class="tag t-bch">游泳 Swim</span><span class="tag t-cu">採購 Shopping</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">早上最後游泳。計程車至 Marathokampos 採購：薩摩斯橄欖油、蜂蜜、Muscat 葡萄酒。傍晚整理行李，早點休息。</div>
+      <div class="dc-xte">Final morning swim. Taxi to Marathokampos: buy Samos olive oil, honey, Muscat wine. Evening: pack bags, early rest.</div>
+    </div>
+  </div>
+
+  <!-- 9/5 -->
+  <div class="dc" onclick="td(this)" style="margin-top:8px;">
+    <div class="dc-h">
+      <div class="dc-d"><div class="dc-dn">5</div><div class="dc-dm">9月 Sep</div><div class="dc-dw">六 Sat</div></div>
+      <div class="dc-ic">✈</div>
+      <div class="dc-b">
+        <div class="dc-t">計程車 Koumekia → 機場 → DUS 直飛</div>
+        <div class="dc-te">Taxi Koumekia → Airport → DUS direct · no layover</div>
+        <div class="dc-tags"><span class="tag t-mv">✈ 離島 Depart</span></div>
+      </div>
+    </div>
+    <div class="dc-x">
+      <div class="dc-xt">Koumekia → 機場 ≈€45–55（50分）。提前2小時出發。SMI → DUS 直飛，無轉機壓力。</div>
+      <div class="dc-xte">Koumekia → airport ≈€45–55 (50min). Leave 2hrs before flight. SMI → DUS direct.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL: 地圖 Map ═══════════════ -->
+<div id="pnl-mp" class="pnl">
+
+  <div class="sl">🗺 地圖總覽 <span class="sl-en">· Interactive Google Maps — zoom, pan, tap Satellite for terrain</span></div>
+
+  <div class="mframe">
+    <div class="mhdr" style="background:var(--sea);">
+      <div class="mhdr-zh">🌍 薩摩斯島全島地圖</div>
+      <div class="mhdr-en">Samos Island Overview · zoom &amp; pan · switch Satellite for coastline terrain</div>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d85834!2d26.825!3d37.725!3m2!1i1024!2i768!4f13.1!5e1!3m2!1sen!2sgr!4v1748700000000!5m2!1sen!2sgr" height="320" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <div class="mframe">
+    <div class="mhdr" style="background:#c07820;color:#fff;">
+      <div class="mhdr-zh">🛒 LIDL Samos · 8/22 第一站採購</div>
+      <div class="mhdr-en">LIDL Samos · First grocery stop on 8/22 · 8 min from airport</div>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3118!2d26.9430!3d37.6870!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14be6e94a7a0a0ab%3A0x5aa60aa7b19e7a5!2sLidl!5e0!3m2!1sen!2sgr!4v1748700000001!5m2!1sen!2sgr" height="220" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div style="padding:8px 12px;background:var(--wh);display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--i2);">
+      <span>📍 Pythagorio 附近 · 機場開車8分鐘 · Near Pythagorio · 8min drive from airport</span>
+      <a href="https://maps.google.com/?q=LIDL+Samos+Pythagoreio+Greece" target="_blank" class="lk lw" style="font-size:11px;flex-shrink:0;margin-left:8px;">🗺 導航 Navigate</a>
+    </div>
+  </div>
+
+  <div class="mframe">
+    <div class="mhdr" style="background:var(--oli);">
+      <div class="mhdr-zh">🏛 Week 1 東岸路線</div>
+      <div class="mhdr-en">Week 1 East Coast Route · Kerveli · Pythagorio · Kokkari · Manolates · Karlovasi</div>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m34!1m12!1m3!1d171831!2d26.825!3d37.725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m19!3e0!4m5!1s0x14be6f6700000001%3A0x1!2sKerveli%2C+Samos!3m2!1d37.737!2d27.021!4m5!1s0x14be70a000000001%3A0x1!2sKokkari%2C+Samos!3m2!1d37.775!2d26.891!4m5!1s0x14be6e8f00000001%3A0x1!2sPythagoreio%2C+Samos!3m2!1d37.686!2d26.942!5e0!3m2!1sen!2sgr!4v1748700000002!5m2!1sen!2sgr" height="260" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <div class="mframe">
+    <div class="mhdr" style="background:var(--sea);">
+      <div class="mhdr-zh">🌊 Week 2 西南岸路線</div>
+      <div class="mhdr-en">Week 2 SW Coast Route · Koumekia · Marathokampos · Megalo Seitani</div>
+    </div>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m24!1m12!1m3!1d85000!2d26.68!3d37.685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m9!3e0!4m3!3m2!1d37.676!2d26.699!4m3!3m2!1d37.687!2d26.711!5e0!3m2!1sen!2sgr!4v1748700000003!5m2!1sen!2sgr" height="260" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+
+  <div class="sl">📍 主要地點速查 <span class="sl-en">· Key Locations · Tap card to open Google Maps navigation</span></div>
+  <div class="loc-grid">
+    <a href="https://maps.google.com/?q=Kerveli+Beach+Samos+Greece" target="_blank" class="loc-card">
+      <div class="loc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Kerveli-beach.jpg/400px-Kerveli-beach.jpg" alt="Kerveli" onerror="this.parentNode.style.background='#9ecdd9'"><div class="loc-badge">🏠 WEEK 1</div></div>
+      <div class="loc-info"><div class="loc-name">Kerveli</div><div class="loc-sub">住宿 Accommodation · 東南岸 SE Coast</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=LIDL+Samos+Pythagoreio+Greece" target="_blank" class="loc-card">
+      <div class="loc-img" style="background:var(--amb2);display:flex;align-items:center;justify-content:center;font-size:36px;">🛒<div class="loc-badge">8/22</div></div>
+      <div class="loc-info"><div class="loc-name">LIDL Samos</div><div class="loc-sub">採購 Grocery · 機場8分鐘 8min airport</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=Balos+Beach+Koumekia+Samos" target="_blank" class="loc-card">
+      <div class="loc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Samos_Marathokampos_Bay.jpg/400px-Samos_Marathokampos_Bay.jpg" alt="Koumekia" onerror="this.parentNode.style.background='#70b8cc'"><div class="loc-badge">🏠 WEEK 2</div></div>
+      <div class="loc-info"><div class="loc-name">Koumekia / Balos</div><div class="loc-sub">住宿 Accommodation · 西南岸 SW Coast</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=Pythagoreio+Samos+Greece" target="_blank" class="loc-card">
+      <div class="loc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Pythagoreio_Samos_20101005.jpg/400px-Pythagoreio_Samos_20101005.jpg" alt="Pythagorio" onerror="this.parentNode.style.background='#c9a46a'"><div class="loc-badge">🏛 8/24</div></div>
+      <div class="loc-info"><div class="loc-name">Pythagorio</div><div class="loc-sub">古城 Ancient Town · UNESCO</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=Kokkari+Samos+Greece" target="_blank" class="loc-card">
+      <div class="loc-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Kokkari_Samos_Grece.jpg/400px-Kokkari_Samos_Grece.jpg" alt="Kokkari" onerror="this.parentNode.style.background='#b8dc8a'"><div class="loc-badge">🚗 8/23</div></div>
+      <div class="loc-info"><div class="loc-name">Kokkari</div><div class="loc-sub">北岸漁村 North Coast Village</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=Megalo+Seitani+beach+Samos" target="_blank" class="loc-card">
+      <div class="loc-img" style="background:#3da8c0;display:flex;align-items:center;justify-content:center;font-size:34px;">🏖<div class="loc-badge">🥾 8/30</div></div>
+      <div class="loc-info"><div class="loc-name">Megalo Seitani</div><div class="loc-sub">秘境沙灘 Secret Beach · hike only 只能步行</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=Platanos+Samos+Greece" target="_blank" class="loc-card">
+      <div class="loc-img" style="background:#8b2252;display:flex;align-items:center;justify-content:center;font-size:34px;">🍷<div class="loc-badge">🍷 8/24</div></div>
+      <div class="loc-info"><div class="loc-name">Platanos · Orizontas</div><div class="loc-sub">山頂餐廳 Mountain Restaurant · 全景 Panorama</div></div>
+    </a>
+    <a href="https://maps.google.com/?q=Samos+Airport+SMI" target="_blank" class="loc-card">
+      <div class="loc-img" style="background:var(--san);display:flex;align-items:center;justify-content:center;font-size:34px;">✈️<div class="loc-badge">SMI</div></div>
+      <div class="loc-info"><div class="loc-name">Samos Airport (SMI)</div><div class="loc-sub">8/22 抵 Arrive · 9/5 離 Depart</div></div>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL: 租車 Car Rental ═══════════════ -->
+<div id="pnl-cr" class="pnl">
+  <div class="sl">🚗 租車業者 <span class="sl-en">Car Rental Vendors</span></div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#e8f8cc;">🚗</div>
+      <div class="vc-b">
+        <div class="vc-n">Hermes Rentals <span style="font-size:11px;color:var(--i3)">推薦首選 · Top Pick</span></div>
+        <div class="vc-ne">Kampos Marathokampou · free one-way pickup/return 異地取還免費</div>
+        <div class="vc-l">📍 Kampos Marathokampou（本部 HQ）</div>
+        <div class="vc-d">含全險 + 竊盜險（€17/天）。8/22 機場取車；8/24 Kerveli 附近還車；8/29 Kerveli 附近重新取車；9/1 Kampos 還車。</div>
+        <div class="vc-de">Full insurance + theft cover (€17/day). Airport pickup 8/22; return near Kerveli 8/24; pick up again 8/29; return Kampos 9/1. One-way rentals completely free.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="http://www.hermesrentals.gr" target="_blank" class="lk lw">🌐 hermesrentals.gr</a>
+          <a href="https://maps.google.com/?q=Kampos+Marathokampou+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="gr2">
+    <div class="mt"><div class="mt-l">第一段 Segment 1</div><div class="mt-v">€231</div><div class="mt-s">8/22–8/24 · 3天 days</div></div>
+    <div class="mt"><div class="mt-l">第二段 Segment 2</div><div class="mt-v">≈€308</div><div class="mt-s">8/29–9/1 · 4天 days</div></div>
+    <div class="mt"><div class="mt-l">合計 Total</div><div class="mt-v">≈€539</div><div class="mt-s">7天有車 · saves €400 vs full rental</div></div>
+    <div class="mt"><div class="mt-l">油費 Fuel</div><div class="mt-v">≈€70</div><div class="mt-s">7天 days × €10/天 day</div></div>
+  </div>
+  <div class="al al-wa">⚠ 建議7月前聯繫 Hermes 確認取還車地點。也可詢問 8/22–9/1 整段10天優惠報價。 · Contact Hermes before July to confirm pickup/return locations. Ask for a 10-day deal 8/22–9/1.</div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#e8f8cc;">🚗</div>
+      <div class="vc-b">
+        <div class="vc-n">Nicos Rentals <span style="font-size:11px;color:var(--i3)">備選 · Backup</span></div>
+        <div class="vc-ne">Pythagorio airport area · est. 1977 · 老字號1977年創立</div>
+        <div class="vc-d">機場或 Pythagorio 取車。若 Hermes 無法配合取車地點，可作備選。</div>
+        <div class="vc-de">Airport or Pythagorio pickup. Backup option if Hermes can't accommodate your pickup location.</div>
+        <div style="display:flex;gap:6px;"><a href="https://nicos-rentals.com" target="_blank" class="lk lw">🌐 官網 Website</a><a href="https://maps.google.com/?q=Nicos+Rentals+Pythagorio+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL: 腳踏車 E-Bike ═══════════════ -->
+<div id="pnl-bk" class="pnl">
+  <div class="al al-in">ℹ 電動腳踏車安排：8/25–8/26 Pythagorio 取車（計程車€10往）；9/3 Marathokampos 取車。 · E-bikes: 8/25–8/26 from Pythagorio (taxi €10); 9/3 from Marathokampos.</div>
+  <div class="sl">⚡ Week 1 · Pythagorio 取車 <span class="sl-en">8/25–8/26 · taxi €10 from Kerveli</span></div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#ede8fc;">⚡</div>
+      <div class="vc-b">
+        <div class="vc-n">GreenBikeMe · Pythagorio</div>
+        <div class="vc-ne">Pythagorio harbour · 2.5km from airport · free island-wide charging 全島免費充電</div>
+        <div class="vc-l">📍 Pythagorio 港口 · 距機場2.5km</div>
+        <div class="vc-d">現代電動自行車，全島免費充電站。路線30沿岸騎行最佳選擇。</div>
+        <div class="vc-de">Modern e-bikes. Free charging stations across the island. Best for Route 30 coastal ride.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="https://greenbikeme.gr/rent-ebike-samos/" target="_blank" class="lk lw">🌐 預約 Book</a>
+          <a href="tel:+302273061726" class="lk lb">📞 +30 2273 061726</a>
+          <a href="https://maps.google.com/?q=GreenBikeMe+Pythagorio+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#ede8fc;">⚡</div>
+      <div class="vc-b">
+        <div class="vc-n">e-thagorio · Pythagorio</div>
+        <div class="vc-ne">Main commercial road · 400m from harbour · e-bikes &amp; e-scooters 電動滑板車</div>
+        <div class="vc-l">📍 Pythagorio 主商業街 · 距港口400m</div>
+        <div class="vc-d">電動自行車 &amp; 電動滑板車，市中心方便取還。</div>
+        <div class="vc-de">E-bikes &amp; e-scooters. Convenient town centre location.</div>
+        <div style="display:flex;gap:6px;"><a href="https://e-thagorio.gr" target="_blank" class="lk lw">🌐 官網 Website</a><a href="https://maps.google.com/?q=Pythagorio+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="sl">🚲 Week 2 · Marathokampos 取車 <span class="sl-en">9/3 · near Koumekia accommodation</span></div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#ede8fc;">🚲</div>
+      <div class="vc-b">
+        <div class="vc-n">Mirto Rentals · Marathokampos</div>
+        <div class="vc-ne">Marathokampos · 10min walk from Koumekia 距Koumekia步行10分</div>
+        <div class="vc-d">山地腳踏車及城市腳踏車，也有汽機車。詢問電動款。</div>
+        <div class="vc-de">Mountain &amp; city bikes, also cars/scooters. Ask about e-bike availability.</div>
+        <div style="display:flex;gap:6px;"><a href="https://mirtorentals.gr" target="_blank" class="lk lw">🌐 官網 Website</a><a href="https://maps.google.com/?q=Mirto+Rentals+Marathokampos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="al al-ok">✓ 費用估算：€15–25/台/天，兩台3天合計約 €90–150。Pythagorio→Kerveli 方向約12km，電動車輕鬆。 · Cost: €15–25/bike/day, 2 bikes × 3 days ≈ €90–150. Pythagorio→Kerveli ≈12km, easy on e-bikes.</div>
+</div>
+
+<!-- ═══════════════ PANEL: 船隻 Boats ═══════════════ -->
+<div id="pnl-bo" class="pnl">
+  <div class="al al-in">⚓ 海上活動共3次 / 3 water activities: 8/27 皮划艇·業者接送 Kayak shuttle · 9/2 帆船·步行碼頭 Yacht walkable · Despoina 漁船備選 Fishing boat option. 提前2–3週預約 Book 2–3 weeks ahead.</div>
+  <div class="sl">🛶 Week 1 · Kerveli 東岸出發 <span class="sl-en">East Coast departures</span></div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#d8f0f6;">🛶</div>
+      <div class="vc-b">
+        <div class="vc-n">Sea Kayak Samos</div>
+        <div class="vc-ne">Island-wide · shuttle included · 8/27 全島 · 業者接送</div>
+        <div class="vc-d">Joan &amp; Eleni 帶領，海蝕洞、隱密沙灘、懸崖跳水，含希臘午餐，5–6小時。全島最高評價。</div>
+        <div class="vc-de">Led by Joan &amp; Eleni: sea caves, hidden beaches, cliff jumping, local Greek lunch. 5–6hrs. Highest-rated kayak on Samos. Book 2–3 weeks ahead!</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="https://www.seakayaksamos.com" target="_blank" class="lk lw">🌐 預約 Book</a>
+          <a href="https://maps.google.com/?q=Sea+Kayak+Samos+Greece" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sl">⛵ Week 2 · Votsalakia 西南岸出發 <span class="sl-en">SW Coast departures</span></div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#d8f0f6;">⛵</div>
+      <div class="vc-b">
+        <div class="vc-n">Cleopatra Yachts · Votsalakia</div>
+        <div class="vc-ne">Votsalakia harbour · 15min walk from Koumekia 步行15分 · 9/2</div>
+        <div class="vc-d">步行到碼頭，Samiopoula 無人島游泳探索。</div>
+        <div class="vc-de">Walk to harbour. Samiopoula uninhabited island, swimming. No car needed.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;"><a href="https://www.samosboat.gr" target="_blank" class="lk lw">🌐 samosboat.gr</a><a href="https://maps.google.com/?q=Votsalakia+harbour+Samos" target="_blank" class="lk lm">📍 碼頭 Harbour</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:#d8f0f6;">🎣</div>
+      <div class="vc-b">
+        <div class="vc-n">Despoina &amp; Vangelis · Ormos</div>
+        <div class="vc-ne">Ormos Marathokampos · walkable · local family fishing boat 在地漁船</div>
+        <div class="vc-d">在地家庭漁船，私人感最強，釣魚 + 海上巡遊，議價制。</div>
+        <div class="vc-de">Local family fishing boat — most intimate experience. Fishing + sea cruise. Negotiate price.</div>
+        <div style="display:flex;gap:6px;"><a href="https://www.youtube.com/watch?v=fkOusj2dNG0" target="_blank" class="lk lw">▶ YouTube</a><a href="https://maps.google.com/?q=Ormos+Marathokampos+Samos" target="_blank" class="lk lm">📍 碼頭 Harbour</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL: 酒莊 Wineries ═══════════════ -->
+<div id="pnl-wi" class="pnl">
+  <div class="al al-wi">🍷 薩摩斯以 Muscat 葡萄酒聞名，已排入有車日：8/24 Vakakis 酒莊品酒、8/31 EOS 薩摩斯酒莊博物館。 · Samos is famous for Muscat wine. Two wineries on car days: 8/24 Vakakis tasting, 8/31 EOS Wine Museum.</div>
+  <div class="sl">🍷 推薦酒莊 <span class="sl-en">Recommended Wineries</span></div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:var(--win2);">🍷</div>
+      <div class="vc-b">
+        <div class="vc-n">Vakakis Winery · Neo Karlovasi <span style="font-size:11px;color:var(--i3)">8/24 下午 afternoon</span></div>
+        <div class="vc-ne">Karlovasi hills · family organic winery · olive grove views 有機葡萄園·橄欖林景觀</div>
+        <div class="vc-d">家族精品酒莊，有機葡萄園，橄欖林景觀絕美。品酒40–50分鐘，含起司橄欖配餐。需提前預約。</div>
+        <div class="vc-de">Family boutique winery, organic vineyard with stunning olive grove views. 40–50min tasting with cheese, olives &amp; bread. Book ahead.</div>
+        <div style="font-size:11px;color:var(--i2);font-style:italic;border-left:2px solid var(--win2);padding-left:8px;margin:7px 0;">"Wine tasting a joy — 4 dry, 2 semi-sweet, 1 sweet, all delicious. Beautiful old family house. Highly recommended!" — TripAdvisor ★★★★★</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="https://www.tripadvisor.com/Attraction_Review-g674226-d12453041-Reviews-Vakakis_Winery-Karlovasi_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+          <a href="https://gastronomytours.com/tours/vakakis-winery/" target="_blank" class="lk lw">🌐 資訊 Info</a>
+          <a href="https://maps.google.com/?q=Vakakis+Winery+Neo+Karlovasi+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:var(--win2);">🏛</div>
+      <div class="vc-b">
+        <div class="vc-n">EOS Samos Wine Museum · Vathy <span style="font-size:11px;color:var(--i3)">8/31 下午 afternoon</span></div>
+        <div class="vc-ne">19th-century stone building · cooperative winery 19世紀石造建築·釀酒合作社</div>
+        <div class="vc-d">含4種精選葡萄酒品酒。英文導覽：週二、四 12:00。門票 €5/人。</div>
+        <div class="vc-de">4-wine tasting included. English tours: Tue &amp; Thu at 12:00. Admission €5 per person.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="https://www.samoswine.gr/en/winemaking-facilities-museum-of-samos-wine/" target="_blank" class="lk ln">🍷 官網 Website</a>
+          <a href="https://maps.google.com/?q=EOS+Samos+Wine+Museum+Vathy" target="_blank" class="lk lm">📍 地圖 Map</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vc">
+    <div class="vc-h">
+      <div class="vc-ic" style="background:var(--win2);">🎟</div>
+      <div class="vc-b">
+        <div class="vc-n">完整酒莊一日行程 · Full Winery Day Tour</div>
+        <div class="vc-d">若偏好跟團：EOS 博物館 → Vakakis 酒莊 → Platanos 村 Orizontas 晚餐。</div>
+        <div class="vc-de">Prefer a guided tour: EOS Museum → Vakakis Winery → Platanos village, Orizontas dinner.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="https://www.samosoutdoors.com/wine-tour" target="_blank" class="lk lw">🌐 Samos Outdoors</a>
+          <a href="https://www.getyourguide.com/samos-l32496/wine-tasting-winery-tours-tc104/" target="_blank" class="lk lb">🎟 GetYourGuide</a>
+          <a href="https://www.musement.com/us/samos/samos-wine-tasting-experience-from-pythagorio-2-420356/" target="_blank" class="lk lt">🎟 Musement</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL: 餐廳 Restaurants ═══════════════ -->
+<div id="pnl-fd" class="pnl">
+  <div class="al al-ok">🌟 所有餐廳均為2025年確認營業，優先選擇海景或山景、氣氛輕鬆、價格合理。 · All confirmed open 2025. Priority: sea/mountain views, relaxed atmosphere, fair prices.</div>
+
+  <div class="sl">🏖 Kerveli 附近 · 無車日步行可達 <span class="sl-en">Near Kerveli · walkable, no-car days</span></div>
+  <div class="rc">
+    <div class="rc-n">🌊 Taverna Haravgi · Kerveli</div>
+    <div class="rc-ne">Kerveli beachfront · #1 on TripAdvisor Kerveli 海灘邊排名第一</div>
+    <div class="rc-st">★★★★☆</div>
+    <div class="rc-q">"Sole beachfront taverna, stunning views over Kerveli Bay towards Turkey. Used by locals ✅" — TripAdvisor 2025</div>
+    <div class="rc-m"><span class="ch cs">🌊 海灣景 Bay view</span><span class="ch co">步行即達 Walk</span><span class="ch cx">€15–25/人</span></div>
+    <div class="rc-l">
+      <a href="https://www.tripadvisor.com/Restaurant_Review-g1192015-d4474365-Reviews-Taverna_Haravgi-Kerveli_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+      <a href="https://maps.google.com/?q=Taverna+Haravgi+Kerveli+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+    </div>
+  </div>
+
+  <div class="sl">🚗 有車日 · 北岸 8/23 晚餐 <span class="sl-en">Car Day · North Coast 8/23 dinner</span></div>
+  <div class="rc">
+    <div class="rc-n">🌊 Aiolos (Αίολος) · Agios Konstantinos</div>
+    <div class="rc-ne">North coast beachfront · seafront dining with Aegean view 北岸海景</div>
+    <div class="rc-st">★★★★★</div>
+    <div class="rc-q">"Stunning seafront views — perfect for romantic dinner. Grilled halloumi, calamari outstanding." — Wanderlog 2025</div>
+    <div class="rc-m"><span class="ch cs">🌊 海景 Sea view</span><span class="ch cx">€20–30/人</span></div>
+    <div class="rc-l">
+      <a href="https://www.tripadvisor.com/Restaurant_Review-g6617914-d8006989-Reviews-Aeolus-Agios_Konstantinos_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+      <a href="https://www.facebook.com/AeolosSamos/" target="_blank" class="lk lw">📘 FB</a>
+      <a href="https://maps.google.com/?q=Aiolos+Restaurant+Agios+Konstantinos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+    </div>
+  </div>
+
+  <div class="sl">🚗 有車日 · Pythagorio 8/24 午餐 <span class="sl-en">Car Day · Pythagorio 8/24 lunch</span></div>
+  <div class="rc">
+    <div class="rc-n">🌿 Aphrodite's Garden · Pythagorio</div>
+    <div class="rc-ne">Garden restaurant est. 1992 · orange trees &amp; bougainvilleas 橙樹庭院1992年創立</div>
+    <div class="rc-st">★★★★★</div>
+    <div class="rc-q">"The perfect Greek experience — best we had on Samos. Beautiful garden setting." — TripAdvisor 2025</div>
+    <div class="rc-m"><span class="ch co">庭院 Garden</span><span class="ch cx">€20–35/人</span></div>
+    <div class="rc-l">
+      <a href="https://www.tripadvisor.com/Restaurants-g644219-c23-Pythagorion_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a>
+      <a href="https://maps.google.com/?q=Aphrodite+Garden+Pythagorio+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+    </div>
+  </div>
+
+  <div class="sl">🏔 全島最佳山景 · 8/24 Vakakis後晚餐 <span class="sl-en">Best Mountain View · 8/24 post-winery dinner</span></div>
+  <div class="rc">
+    <div class="rc-n">🏔 Orizontas Restaurant · Platanos</div>
+    <div class="rc-ne">Mountain-top restaurant · 200–220° Aegean panorama · best views on Samos 全島最佳山景</div>
+    <div class="rc-st">★★★★★ <span style="font-size:10px;color:var(--i3)">590評 reviews · 2025 Traveller's Choice</span></div>
+    <div class="rc-q">"200–220° panoramic Aegean view. Best restaurant on Samos. Sunsets are magical. Homegrown ingredients." — TripAdvisor 2025</div>
+    <div class="rc-m"><span class="ch co">🏔 全景山頂 Panorama</span><span class="ch cw">薩摩斯葡萄酒</span><span class="ch cx">€25–40/人</span><span class="ch cc">建議預約 Reserve</span></div>
+    <div class="rc-l">
+      <a href="https://www.tripadvisor.com/Restaurant_Review-g12521451-d6819221-Reviews-Orizontas_Restaurant-Platanos_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ 4.9★</a>
+      <a href="https://in-samos.com/food-restaurants/orizontas-restaurant/" target="_blank" class="lk lw">🌐 官網 Website</a>
+      <a href="tel:+302273039457" class="lk lb">📞 預約 Reserve</a>
+      <a href="https://maps.google.com/?q=Orizontas+Restaurant+Platanos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a>
+    </div>
+  </div>
+
+  <div class="sl">🌊 Week 2 · Koumekia 附近 · 步行可達 <span class="sl-en">Near Koumekia · walkable, no-car days</span></div>
+  <div class="rc">
+    <div class="rc-n">🏖 Balos Bay Tavern · Koumekia</div>
+    <div class="rc-ne">Balos Bay doorstep · walkable from accommodation 步行即達住宿旁</div>
+    <div class="rc-st">★★★★☆</div>
+    <div class="rc-q">"Hidden in the corner of the beautiful bay of Balos. Fresh and nicely cooked, friendly staff." — TripAdvisor 2025</div>
+    <div class="rc-m"><span class="ch cs">Balos 灣景 Bay view</span><span class="ch co">步行即達 Walk</span><span class="ch cx">€12–20/人</span></div>
+    <div class="rc-l"><a href="https://maps.google.com/?q=Balos+Beach+Koumekia+Samos+Greece" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+  </div>
+  <div class="rc">
+    <div class="rc-n">🌊 Gialos Restaurant · Ormos Marathokampos</div>
+    <div class="rc-ne">Harbour quayside · 15min walk 港口步行15分</div>
+    <div class="rc-st">★★★★☆</div>
+    <div class="rc-q">"Traditional family restaurant on the quayside. Fresh seafood, great house wine." — Greeka.com</div>
+    <div class="rc-m"><span class="ch cs">🌊 港口景 Harbour</span><span class="ch cx">步行15分 15min walk</span><span class="ch cx">€15–25/人</span></div>
+    <div class="rc-l"><a href="https://www.greeka.com/eastern-aegean/samos/eat-drink/restaurants/" target="_blank" class="lk lw">🌐 Greeka</a><a href="https://maps.google.com/?q=Gialos+Restaurant+Ormos+Marathokampos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+  </div>
+  <div class="rc">
+    <div class="rc-n">🌊 Lekatis · Marathokampos 灣 <span style="font-size:10.5px;color:var(--i3)">8/30 有車日 car day</span></div>
+    <div class="rc-ne">Marathokampos Bay seafront dining 灣景海鮮</div>
+    <div class="rc-st">★★★★☆</div>
+    <div class="rc-q">"By the sea at Marathokampos Bay. Relax in front of the waves tasting unique local delicacies." — Greeka</div>
+    <div class="rc-m"><span class="ch cs">🌊 灣景 Bay view</span><span class="ch cx">€18–28/人</span></div>
+    <div class="rc-l"><a href="https://maps.google.com/?q=Lekatis+Restaurant+Marathokampos+Bay+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+  </div>
+  <div class="rc">
+    <div class="rc-n">🌿 AAA Restaurant · Agios Konstantinos <span style="font-size:10.5px;color:var(--i3)">8/31 有車日 car day</span></div>
+    <div class="rc-ne">Organic ingredients · homemade wine 有機食材·自釀葡萄酒</div>
+    <div class="rc-st">★★★★★</div>
+    <div class="rc-q">"A must-go. Homemade organic wine, zucchini &amp; chickpea balls are outstanding." — TripAdvisor 2025</div>
+    <div class="rc-m"><span class="ch co">有機食材 Organic</span><span class="ch cx">€18–28/人</span></div>
+    <div class="rc-l"><a href="https://www.tripadvisor.com/Restaurant_Review-g6617914-d13313777-Reviews-AAA-Agios_Konstantinos_Samos_Northeast_Aegean_Islands.html" target="_blank" class="lk lt">⭐ TripAdvisor</a><a href="https://maps.google.com/?q=AAA+Restaurant+Agios+Konstantinos+Samos" target="_blank" class="lk lm">📍 地圖 Map</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PANEL: 預算 Budget ═══════════════ -->
+<div id="pnl-bu" class="pnl">
+  <div class="card">
+    <div class="bsec">🏠 住宿（已確認）<span class="bsec-en">Accommodation (confirmed)</span></div>
+    <div class="bgtr"><div class="bgtic" style="background:#e1f5ee;">🏠</div><div class="bgtl">Athina Studio · Kerveli 7晚 7 nights<small>8/22–8/29 已訂 confirmed</small></div><div class="bgtv">€588</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:#e1f5ee;">🏠</div><div class="bgtl">Balos Beach Apt. · Koumekia 7晚 7 nights<small>8/29–9/5 已訂 confirmed</small></div><div class="bgtv">€748</div></div>
+    <div class="div"></div>
+    <div class="bsec">🚗 交通 <span class="bsec-en">Transport</span></div>
+    <div class="bgtr"><div class="bgtic" style="background:#e8f8cc;">🚗</div><div class="bgtl">Hermes 租車 3+4天含全險 / Car rental 3+4 days incl. insurance<small>8/22–8/24 + 8/29–9/1</small></div><div class="bgtv">≈€539</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:var(--amb2);">⛽</div><div class="bgtl">油費 7天 / Fuel 7 days<small>€10/天 per day</small></div><div class="bgtv">€70</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:var(--amb2);">🚕</div><div class="bgtl">計程車合計 / Taxi total<small>機場€14 + 腳踏車接駁€20 + 帆船接駁€8 + 還車返程€8 + 離島€50</small></div><div class="bgtv">≈€100</div></div>
+    <div class="div"></div>
+    <div class="bsec">🎯 活動 <span class="bsec-en">Activities</span></div>
+    <div class="bgtr"><div class="bgtic" style="background:#d8f0f6;">⛵</div><div class="bgtl">海上活動3次（兩人）/ Water activities 3× (2 people)<small>皮划艇 kayak + 帆船 yacht ×2，約€65/人/次</small></div><div class="bgtv">≈€390</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:#ede8fc;">🚲</div><div class="bgtl">電動腳踏車3天（兩台）/ E-bike 3 days (2 bikes)<small>8/25、8/26、9/3，€20–25/台/天</small></div><div class="bgtv">≈€120–150</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:var(--win2);">🍷</div><div class="bgtl">酒莊品酒2次（兩人）/ Winery tasting 2× (2 people)<small>Vakakis €25–50 + EOS €10</small></div><div class="bgtv">≈€35–60</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:var(--amb2);">🏛</div><div class="bgtl">門票 / Admission<small>Eupalinos €4/人 + Heraion €4/人 = €16兩人</small></div><div class="bgtv">€16</div></div>
+    <div class="div"></div>
+    <div class="bsec">🍽 生活 <span class="bsec-en">Living</span></div>
+    <div class="bgtr"><div class="bgtic" style="background:var(--cor2);">🍽</div><div class="bgtl">餐飲14晚（兩人）/ Meals 14 nights (2 people)<small>早午自煮 self-cook，晚餐 taverna，均€45/天</small></div><div class="bgtv">≈€630</div></div>
+    <div class="bgtr"><div class="bgtic" style="background:#edebe8;">🛒</div><div class="bgtl">超市 + 伴手禮 / Groceries + souvenirs<small>LIDL + Marathokampos：橄欖油 olive oil、蜂蜜 honey、葡萄酒 wine</small></div><div class="bgtv">≈€80</div></div>
+    <div class="bgttot">
+      <div>
+        <p style="font-size:13px;opacity:.9;font-weight:600;">14晚總預算（不含機票）</p>
+        <p style="font-size:10.5px;opacity:.75;">14-Night Total (excl. flights) · 住宿€1,336 已確認 confirmed</p>
+      </div>
+      <div style="text-align:right;">
+        <p style="font-size:21px;font-weight:700;">€3,188–3,233</p>
+        <p style="font-size:10px;opacity:.75;">兩人 2 people · 每人 per person ≈ €1,600</p>
+      </div>
+    </div>
+  </div>
+  <div class="al al-ok">✓ 兩間公寓都有廚房，早午餐自煮是最大省錢關鍵。LIDL (8/22) + Marathokampos 市場補貨。 · Both apartments have kitchens — self-catering is the biggest saving. LIDL 8/22 + Marathokampos market.</div>
+  <div class="al al-wa">⚠ 8月旺季提前預訂 / Book before July: Sea Kayak Samos（最優先 top priority）· Vakakis 酒莊 Winery · Orizontas 餐廳 Restaurant · Cleopatra Yachts 帆船。</div>
+</div>
+
+<div class="note">
+  Samos 2026 旅遊指南 · Travel Guide · Peggy &amp; Brian<br>
+  資料來源 Sources: 訂房確認單 Booking confirmation · Hermes Rentals quote · KTEL timetable · Restaurant info verified 2025
+</div>
+
+<script>
+function sw(name) {
+  document.querySelectorAll('.pnl').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b => b.classList.remove('on'));
+  document.getElementById('pnl-' + name).classList.add('on');
+  document.getElementById('tb-' + name).classList.add('on');
+}
+function td(card) {
+  const x = card.querySelector('.dc-x');
+  if (!x) return;
+  const open = x.classList.contains('on');
+  x.classList.toggle('on', !open);
+  card.classList.toggle('op', !open);
+}
+function gd(id, cell) {
+  sw('it');
+  document.querySelectorAll('.tsc').forEach(c => c.classList.remove('hi'));
+  if (cell) cell.classList.add('hi');
+  setTimeout(() => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const x = el.querySelector('.dc-x');
+      if (x) { x.classList.add('on'); el.classList.add('op'); }
+    }
+  }, 150);
+}
+</script>
+</body>
+</html>
